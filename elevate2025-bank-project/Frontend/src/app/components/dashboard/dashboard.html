@@ -1,0 +1,49 @@
+<div class="dashboard-wrapper" *ngIf="accountNumber != null">
+
+  <div class="dashboard-header">
+    <div class="logo">
+      <div class="logo-icon">🏦</div>
+      <h1 class="logo-name">OUI <span>Bank</span></h1>
+    </div>
+    <div class="header-actions">
+      <button class="close-btn" (click)="confirmClose()">Close Account</button>
+      <button class="signout-btn" (click)="signOut()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="confirm-overlay" *ngIf="showConfirm">
+    <div class="confirm-box">
+      <h3>Close Account</h3>
+      <p>Are you sure you want to close this account? Your remaining balance will be refunded.</p>
+      <p class="error" *ngIf="closeError">{{ closeError }}</p>
+      <div class="confirm-actions">
+        <button class="cancel-btn" (click)="cancelClose()">Cancel</button>
+        <button class="confirm-close-btn" (click)="closeAccount()">Yes, Close Account</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-body">
+    <div class="top-row">
+      <div class="account-panel">
+        <app-account-info
+          [accountNumber]="accountNumber"
+          [refreshToken]="refreshToken">
+        </app-account-info>
+      </div>
+      <div class="actions-panel">
+        <app-transactions
+          [accountNumber]="accountNumber"
+          (transactionComplete)="onTransactionComplete()">
+        </app-transactions>
+      </div>
+    </div>
+    <div class="bottom-row">
+      <app-transaction-info
+        [accountNumber]="accountNumber"
+        [refreshToken]="refreshToken">
+      </app-transaction-info>
+    </div>
+  </div>
+
+</div>

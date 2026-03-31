@@ -1,0 +1,37 @@
+<div class="page-wrapper">
+
+  <div class="logo">
+    <div class="logo-icon">🏦</div>
+    <h1 class="logo-name">OUI <span>Bank</span></h1>
+    <p class="logo-tagline">Your money, your way</p>
+  </div>
+
+  <div class="right-panel">
+    <div class="card">
+
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Sign in to your account</p>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" formControlName="userName" placeholder="Enter your username" />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" formControlName="password" placeholder="Enter your password" />
+        </div>
+
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+        <button type="submit">Sign In</button>
+      </form>
+
+      <p class="signup-link">
+        Don't have an account? <a routerLink="/signup">Sign Up</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>

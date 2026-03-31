@@ -1,0 +1,56 @@
+<div class="page-wrapper">
+
+  <div class="logo">
+    <div class="logo-icon">🏦</div>
+    <h1 class="logo-name">OUI <span>Bank</span></h1>
+    <p class="logo-tagline">Your money, your way</p>
+  </div>
+
+  <div class="right-panel">
+    <div class="card">
+
+      <h2>Sign Up</h2>
+      <p class="subtitle">Sign up to get started</p>
+
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+        <div class="input-group">
+          <label>Username</label>
+          <input type="text" formControlName="userName" placeholder="Choose a username" />
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <input type="password" formControlName="password" placeholder="Min. 6 characters" />
+        </div>
+        <div class="input-row">
+          <div class="input-group">
+            <label>First Name</label>
+            <input type="text" formControlName="firstName" placeholder="First name" />
+          </div>
+          <div class="input-group">
+            <label>Last Name</label>
+            <input type="text" formControlName="lastName" placeholder="Last name" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" formControlName="email" placeholder="Enter your email" />
+        </div>
+        <div class="input-group">
+          <label>Phone Number</label>
+          <input type="text" formControlName="phoneNumber" placeholder="Enter your phone number" />
+        </div>
+
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+        <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+
+        <button type="submit">Sign Up</button>
+      </form>
+
+      <p class="login-link">
+        Already have an account? <a routerLink="/login">Sign In</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>

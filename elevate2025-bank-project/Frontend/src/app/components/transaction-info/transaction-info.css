@@ -1,0 +1,42 @@
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+thead th {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  background: #f0f5ff;
+  color: #1e3a8a;
+  font-weight: 700;
+  border-bottom: 2px solid #dbeafe;
+}
+
+tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+  transition: background 0.15s;
+}
+
+tbody tr:hover {
+  background: #f8faff;
+}
+
+tbody td {
+  padding: 0.6rem 0.75rem;
+  color: #334155;
+}
+
+p {
+  font-size: 0.9rem;
+  color: #64748b;
+}

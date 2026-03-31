@@ -1,0 +1,50 @@
+<div class="actions-container">
+  <div class="tabs">
+    <button [class.active]="activeTab === 'deposit'" (click)="setTab('deposit')">Deposit</button>
+    <button [class.active]="activeTab === 'withdraw'" (click)="setTab('withdraw')">Withdraw</button>
+    <button [class.active]="activeTab === 'transfer'" (click)="setTab('transfer')">Transfer</button>
+  </div>
+
+  <div class="tab-content">
+
+    <!-- Deposit -->
+    <div *ngIf="activeTab === 'deposit'">
+      <h3>Deposit Funds</h3>
+      <label>Amount</label>
+      <input type="number" [(ngModel)]="depositAmount" placeholder="0.00" min="0.01" />
+      <button class="submit-btn" (click)="onDeposit()" [disabled]="loading">
+        {{ loading ? 'Processing...' : 'Deposit' }}
+      </button>
+    </div>
+
+    <!-- Withdraw -->
+    <div *ngIf="activeTab === 'withdraw'">
+      <h3>Withdraw Funds</h3>
+      <label>Amount</label>
+      <input type="number" [(ngModel)]="withdrawAmount" placeholder="0.00" min="0.01" />
+      <button class="submit-btn" (click)="onWithdraw()" [disabled]="loading">
+        {{ loading ? 'Processing...' : 'Withdraw' }}
+      </button>
+    </div>
+
+    <!-- Transfer -->
+    <div *ngIf="activeTab === 'transfer'">
+      <h3>Transfer Funds</h3>
+      <label>Your Routing Code</label>
+      <input type="text" [(ngModel)]="fromAccountRoutingCode" placeholder="Your routing number" />
+      <label>Recipient Account Number</label>
+      <input type="number" [(ngModel)]="toAccountNumber" placeholder="Recipient account number" />
+      <label>Recipient Routing Code</label>
+      <input type="text" [(ngModel)]="toAccountRoutingCode" placeholder="Recipient routing number" />
+      <label>Amount</label>
+      <input type="number" [(ngModel)]="transferAmount" placeholder="0.00" min="0.01" />
+      <button class="submit-btn" (click)="onTransfer()" [disabled]="loading">
+        {{ loading ? 'Processing...' : 'Transfer' }}
+      </button>
+    </div>
+
+  </div>
+
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+</div>

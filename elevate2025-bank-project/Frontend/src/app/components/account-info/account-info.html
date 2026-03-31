@@ -1,0 +1,17 @@
+<ng-container *ngIf="account$ | async as account; else loading">
+  <div *ngIf="account; else loadError">
+    <h3>Account Info</h3>
+    <p><strong>Account Name:</strong> {{ account.accountName }}</p>
+    <p><strong>Account Number:</strong> {{ account.id }}</p>
+    <p><strong>Routing Number:</strong> {{ account.routingNumber }}</p>
+    <p><strong>Account Type:</strong> {{ account.type }}</p>
+    <p><strong>Balance:</strong> {{ account.balance | currency }}</p>
+  </div>
+  <ng-template #loadError>
+    <p>Failed to load account info.</p>
+  </ng-template>
+</ng-container>
+
+<ng-template #loading>
+  <p>Loading account info...</p>
+</ng-template>

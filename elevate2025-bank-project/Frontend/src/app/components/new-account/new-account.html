@@ -1,0 +1,42 @@
+<div class="page-wrapper">
+
+  <div class="logo">
+    <div class="logo-icon">🏦</div>
+    <h1 class="logo-name">OUI <span>Bank</span></h1>
+    <p class="logo-tagline">Your money, your way</p>
+  </div>
+
+  <div class="right-panel">
+    <div class="card">
+
+      <h2>New Account</h2>
+      <p class="subtitle">Set up your bank account</p>
+
+      <form [formGroup]="accountForm" (ngSubmit)="onSubmit()">
+        <div class="input-group">
+          <label>Account Name</label>
+          <input type="text" formControlName="accountName" placeholder="Enter account name" />
+        </div>
+        <div class="input-group">
+          <label>Account Type</label>
+          <select formControlName="type">
+            <option value="">Select Type</option>
+            <option value="Checking">Checking</option>
+            <option value="Savings">Savings</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label>Initial Balance</label>
+          <input type="number" formControlName="balance" placeholder="0.00" />
+        </div>
+
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+        <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+
+        <button type="submit">Create Account</button>
+      </form>
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,18 @@
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e3a8a;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+p {
+  font-size: 0.9rem;
+  color: #334155;
+  margin: 0.4rem 0;
+}
+
+strong {
+  color: #1e293b;
+}
